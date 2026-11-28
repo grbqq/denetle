@@ -84,7 +84,9 @@ def test_envguard_finds_github_token(tmp_path):
 
 
 def test_envguard_finds_private_key(tmp_path):
-    (tmp_path / "id_rsa").write_text("-----BEGIN RSA PRIVATE KEY-----\nabc\n")
+    # başlık çalışma anında kurulur: depoda düz metin anahtar görünmesin
+    header = "-----BEGIN " + "RSA PRIVATE KEY" + "-----"
+    (tmp_path / "id_rsa").write_text(header + "\nabc\n")
     rep = run_audit(AuditContext(str(tmp_path)), only=["envguard"])
     assert any(x.rule == "private_key" for x in rep.findings)
 

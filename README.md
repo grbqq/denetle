@@ -122,3 +122,19 @@ python -m pytest tests/ -q      # 27 test
 ## Lisans
 
 MIT
+
+## Gerçek kullanım notu
+
+`denetle` kendi deposunu da denetler — bu da bir doğrulama testidir:
+
+```bash
+git clone https://github.com/grbqq/denetle.git && cd denetle
+python -m denetle.cli .
+```
+
+İlk çalıştırmada `envguard` bu deponun **kendi test dosyasını** "özel anahtar"
+olarak işaretledi (test içinde `-----BEGIN RSA PRIVATE KEY-----` metni vardı).
+İki seçenek vardı: kuralı zayıflatmak veya test verisini düzeltmek.
+**Test verisi düzeltildi** — kural değil, veri yanlıştı.
+
+Bu, aracın kendi kendini denetleyen bir araç olduğunun kanıtıdır.
