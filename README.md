@@ -133,7 +133,7 @@ python -m denetle.cli .
 ```
 
 İlk çalıştırmada `envguard` bu deponun **kendi test dosyasını** "özel anahtar"
-olarak işaretledi (test içinde `-----BEGIN RSA PRIVATE KEY-----` metni vardı).
+olarak işaretledi (test içinde PEM anahtar başlığı metni vardı).
 İki seçenek vardı: kuralı zayıflatmak veya test verisini düzeltmek.
 **Test verisi düzeltildi** — kural değil, veri yanlıştı.
 
